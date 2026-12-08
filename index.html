@@ -882,14 +882,14 @@
   </main>
 
   <!-- =========================================================
-       SURVEY REPORT MODAL (MISSION STATS & AERIAL PHOTO GALLERY)
+       SURVEY REPORT MODAL (MISSION STATS & PHOTO GALLERY)
   ========================================================== -->
   <div id="report-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 dark:bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
     <div class="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface overflow-hidden">
       <!-- Modal Header -->
       <div class="px-5 py-4 border-b border-hairline dark:border-darkhairline flex items-center justify-between">
         <div>
-          <h3 id="report-modal-title" class="font-serif text-xl font-medium text-ink dark:text-darkink">Aerial Survey Report</h3>
+          <h3 id="report-modal-title" class="font-serif text-xl font-medium text-ink dark:text-darkink">Survey Report</h3>
         </div>
         <button id="close-report-modal" type="button" aria-label="Close modal" class="p-1.5 rounded-sm text-muted hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">
           ✕
@@ -924,14 +924,14 @@
         <!-- Captured Photos Gallery -->
         <div>
           <div class="flex items-center justify-between mb-2.5">
-            <h4 class="font-mono text-xs uppercase tracking-wider text-muted dark:text-darkmuted">Captured Aerial Photos</h4>
+            <h4 class="font-mono text-xs uppercase tracking-wider text-muted dark:text-darkmuted">Captured Photos</h4>
             <span id="rep-photo-hint" class="font-mono text-[11px] text-muted dark:text-darkmuted">Press P while flying to snap a frame</span>
           </div>
           <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <!-- Populated dynamically -->
           </div>
           <p id="no-photos-msg" class="text-sm text-muted dark:text-darkmuted italic py-6 text-center border border-dashed border-hairline dark:border-darkhairline rounded-md">
-            No aerial photos captured yet. Click "Take photo (P)" on the map!
+            No photos captured yet. Click "Take photo (P)" on the map!
           </p>
         </div>
       </div>
@@ -1354,7 +1354,7 @@
         openReportModal();
       }
 
-      // Take Aerial Photo (cropped snapshot around drone)
+      // Take Photo (cropped snapshot around drone)
       function takePhoto() {
         shutterFlash.classList.remove('animate-shutter');
         void shutterFlash.offsetWidth;
