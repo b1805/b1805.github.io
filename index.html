@@ -117,11 +117,34 @@
         </button>
 
         <!-- Fly the Map CTA -->
+        <!-- Mobile Menu Toggle (hidden on desktop) -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-1.5 rounded-sm border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface text-ink2 dark:text-darkink2 hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">
+          <!-- Hamburger Icon -->
+          <svg id="icon-menu-open" class="w-4 h-4 block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <!-- Close Icon -->
+          <svg id="icon-menu-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
         <button id="fly-map-btn" type="button" class="px-3 py-1.5 rounded-sm bg-ink dark:bg-darkink text-paper dark:text-darkbg font-mono text-xs font-medium hover:bg-accent dark:hover:bg-accentdark dark:hover:text-darkbg transition-colors">
           Fly the map
         </button>
       </div>
     </div>
+    <!-- Mobile Dropdown Navigation (hidden on desktop) -->
+    <nav id="mobile-menu" aria-label="Mobile" class="hidden lg:hidden border-t border-hairline dark:border-darkhairline bg-paper/95 dark:bg-darkbg/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col gap-0.5 text-sm font-medium text-ink2 dark:text-darkink2">
+        <a href="#experience" class="mobile-nav-link px-2.5 py-2 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Experience</a>
+        <a href="#projects" class="mobile-nav-link px-2.5 py-2 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Projects</a>
+        <a href="#publications" class="mobile-nav-link px-2.5 py-2 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Publications</a>
+        <a href="#skills" class="mobile-nav-link px-2.5 py-2 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Skills</a>
+        <a href="#awards" class="mobile-nav-link px-2.5 py-2 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Awards</a>
+        <a href="#hobbies" class="mobile-nav-link px-2.5 py-2 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Hobbies</a>
+        <a href="#contact" class="mobile-nav-link px-2.5 py-2 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Contact</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
@@ -842,6 +865,7 @@
           <a href="https://www.linkedin.com/in/bhavya-jain-b42618237/" target="_blank" rel="noopener noreferrer" class="text-ink2 dark:text-darkink2 hover:text-ink dark:hover:text-darkink transition-colors">
             LinkedIn ↗
           </a>
+          <span class="text-hairline dark:text-darkhairline">·</span>
           <a href="https://scholar.google.ca/citations?hl=en&authuser=1&user=UU8u02YAAAAJ" target="_blank" rel="noopener noreferrer" class="text-ink2 dark:text-darkink2 hover:text-ink dark:hover:text-darkink transition-colors">
             Google Scholar ↗
           </a>
@@ -941,6 +965,37 @@
       themeToggleBtn.addEventListener('click', () => {
         htmlEl.classList.toggle('dark');
       });
+
+      // ---------------------------------------------------------
+      // 1B. MOBILE DROPDOWN NAVIGATION
+      // ---------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenuOpen = document.getElementById('icon-menu-open');
+      const iconMenuClose = document.getElementById('icon-menu-close');
+
+      function setMobileMenuOpen(isOpen) {
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        iconMenuOpen.classList.toggle('hidden', isOpen);
+        iconMenuClose.classList.toggle('hidden', !isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          setMobileMenuOpen(mobileMenu.classList.contains('hidden'));
+        });
+
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => setMobileMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+            setMobileMenuOpen(false);
+          }
+        });
+      }
 
       // ---------------------------------------------------------
       // 2. LIVE SCROLL-LINKED ALTITUDE METER
