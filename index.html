@@ -116,7 +116,6 @@
           </svg>
         </button>
 
-        <!-- Fly the Map CTA -->
         <!-- Mobile Menu Toggle (hidden on desktop) -->
         <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-1.5 rounded-sm border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface text-ink2 dark:text-darkink2 hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">
           <!-- Hamburger Icon -->
@@ -127,9 +126,6 @@
           <svg id="icon-menu-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
           </svg>
-        </button>
-        <button id="fly-map-btn" type="button" class="px-3 py-1.5 rounded-sm bg-ink dark:bg-darkink text-paper dark:text-darkbg font-mono text-xs font-medium hover:bg-accent dark:hover:bg-accentdark dark:hover:text-darkbg transition-colors">
-          Fly the map
         </button>
       </div>
     </div>
@@ -185,47 +181,47 @@
       <!-- Interactive Topographic Drone Map Container -->
       <div id="map-wrapper" tabindex="0" role="region" aria-label="Interactive Drone Portfolio Map. Click anywhere to fly, or use WASD and Arrow keys when focused." class="relative rounded-md border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface overflow-hidden">
         <!-- Top Telemetry HUD Bar -->
-        <div class="relative z-20 flex flex-nowrap items-center justify-between gap-2 px-3 py-2 bg-surface/95 dark:bg-darksurface/95 border-b border-hairline dark:border-darkhairline overflow-x-auto whitespace-nowrap">
+        <div class="relative z-20 flex flex-col lg:flex-row lg:flex-nowrap lg:items-center lg:justify-between gap-2 px-3 py-2 bg-surface/95 dark:bg-darksurface/95 border-b border-hairline dark:border-darkhairline lg:overflow-x-auto lg:whitespace-nowrap">
           <!-- Telemetry Readouts -->
-          <div class="flex flex-nowrap items-center gap-2.5 font-mono text-[11px] tabular-nums shrink-0">
+          <div class="flex flex-wrap lg:flex-nowrap items-center justify-between lg:justify-start gap-x-2 lg:gap-x-2.5 gap-y-1.5 font-mono text-[11px] tabular-nums lg:shrink-0">
             <div class="flex items-center gap-1">
               <span class="text-muted dark:text-darkmuted">ALT</span>
-              <span id="hud-alt" class="font-medium text-ink dark:text-darkink w-9">0 m</span>
+              <span id="hud-alt" class="font-medium text-ink dark:text-darkink lg:w-9">0 m</span>
             </div>
             <div class="flex items-center gap-1">
               <span class="text-muted dark:text-darkmuted">SPD</span>
-              <span id="hud-spd" class="font-medium text-ink dark:text-darkink w-14">0 km/h</span>
+              <span id="hud-spd" class="font-medium text-ink dark:text-darkink lg:w-14">0 km/h</span>
             </div>
             <div class="flex items-center gap-1">
               <span class="text-muted dark:text-darkmuted">HDG</span>
-              <span id="hud-hdg" class="font-medium text-ink dark:text-darkink w-8">000°</span>
+              <span id="hud-hdg" class="font-medium text-ink dark:text-darkink lg:w-8">000°</span>
             </div>
             <div class="flex items-center gap-1">
               <span class="text-muted dark:text-darkmuted">BAT</span>
               <div class="flex items-center gap-1">
-                <div class="w-9 h-1.5 rounded-sm bg-subtle dark:bg-darksubtle overflow-hidden border border-hairline dark:border-darkhairline">
+                <div class="w-7 lg:w-9 h-1.5 rounded-sm bg-subtle dark:bg-darksubtle overflow-hidden border border-hairline dark:border-darkhairline">
                   <div id="hud-bat-bar" class="h-full bg-accent dark:bg-accentdark transition-all duration-200" style="width: 100%"></div>
                 </div>
-                <span id="hud-bat" class="font-medium text-accent dark:text-accentdark w-8">100%</span>
+                <span id="hud-bat" class="font-medium text-accent dark:text-accentdark lg:w-8">100%</span>
               </div>
             </div>
-            <span id="hud-status" class="w-36 truncate text-center px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle text-ink dark:text-darkink border border-hairline dark:border-darkhairline text-[11px] font-medium">
+            <span id="hud-status" class="w-full sm:w-auto lg:w-36 truncate text-center px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle text-ink dark:text-darkink border border-hairline dark:border-darkhairline text-[11px] font-medium">
               Landed: HOME
             </span>
           </div>
 
           <!-- Action Buttons -->
-          <div class="flex flex-nowrap items-center gap-1.5 shrink-0">
-            <button id="btn-mission" type="button" class="px-2 py-1 rounded-sm border border-ochre/40 dark:border-ochredark/40 bg-ochre/10 dark:bg-ochredark/10 hover:bg-ochre/20 dark:hover:bg-ochredark/20 text-ochre dark:text-ochredark font-mono text-[11px] font-medium transition-colors shrink-0">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-1.5 lg:shrink-0">
+            <button id="btn-mission" type="button" class="px-2 py-1 rounded-sm border border-ochre/40 dark:border-ochredark/40 bg-ochre/10 dark:bg-ochredark/10 hover:bg-ochre/20 dark:hover:bg-ochredark/20 text-ochre dark:text-ochredark font-mono text-[11px] font-medium transition-colors text-center whitespace-nowrap lg:shrink-0">
               Start a mission (M)
             </button>
-            <button id="btn-photo" type="button" class="px-2 py-1 rounded-sm border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg hover:border-accent dark:hover:border-accentdark text-ink dark:text-darkink font-mono text-[11px] font-medium transition-colors shrink-0">
+            <button id="btn-photo" type="button" class="px-2 py-1 rounded-sm border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg hover:border-accent dark:hover:border-accentdark text-ink dark:text-darkink font-mono text-[11px] font-medium transition-colors text-center whitespace-nowrap lg:shrink-0">
               Take photo (P)
             </button>
-            <button id="btn-home" type="button" class="px-2 py-1 rounded-sm border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg hover:border-accent dark:hover:border-accentdark text-ink dark:text-darkink font-mono text-[11px] font-medium transition-colors shrink-0">
+            <button id="btn-home" type="button" class="px-2 py-1 rounded-sm border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg hover:border-accent dark:hover:border-accentdark text-ink dark:text-darkink font-mono text-[11px] font-medium transition-colors text-center whitespace-nowrap lg:shrink-0">
               Return home (H)
             </button>
-            <button id="btn-report" type="button" class="px-2 py-1 rounded-sm bg-ink dark:bg-darkink hover:bg-accent dark:hover:bg-accentdark text-paper dark:text-darkbg font-mono text-[11px] font-medium transition-colors flex items-center gap-1.5 shrink-0">
+            <button id="btn-report" type="button" class="px-2 py-1 rounded-sm bg-ink dark:bg-darkink hover:bg-accent dark:hover:bg-accentdark text-paper dark:text-darkbg font-mono text-[11px] font-medium transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap lg:shrink-0">
               <span>Survey report</span>
               <span id="photo-count-badge" class="px-1.5 rounded-sm bg-accent dark:bg-darkbg text-white dark:text-darkink text-[10px] font-semibold">0</span>
             </button>
@@ -1046,7 +1042,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         setTimeout(() => document.getElementById('map-wrapper').focus({ preventScroll: true }), 400);
       }
-      document.getElementById('fly-map-btn').addEventListener('click', scrollToMap);
       document.getElementById('back-to-map-btn').addEventListener('click', scrollToMap);
 
       // ---------------------------------------------------------
