@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhavya Jain: Optimization, Machine Learning & Scientific Computing</title>
+  <meta name="description" content="Personal portfolio of Bhavya Jain: MSc Candidate in Computational Science & Engineering (4.0/4.0 GPA). Mathematical Optimization, Machine Learning, and Scientific Computing." />
+
+  <!-- Fonts: Newsreader (Editorial Serif), IBM Plex Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'Cambria', 'serif'],
+            sans: ['IBM Plex Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#F7F5F0',
+            surface: '#FCFBF8',
+            subtle: '#EFECE4',
+            hairline: '#DDD8CC',
+            ink: '#181715',
+            ink2: '#57534C',
+            muted: '#857F75',
+            darkbg: '#121110',
+            darksurface: '#191816',
+            darksubtle: '#22201D',
+            darkhairline: '#2D2A26',
+            darkink: '#EFECE6',
+            darkink2: '#B3ADA3',
+            darkmuted: '#7A746B',
+            accent: '#1D6355',
+            accentdark: '#5BB5A2',
+            ochre: '#B45309',
+            ochredark: '#D99043',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @keyframes shutterFlash {
+      0% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+    .animate-shutter {
+      animation: shutterFlash 300ms ease-out forwards;
+    }
+    #map-wrapper:focus {
+      outline: none;
+    }
+    #map-wrapper:focus-visible {
+      box-shadow: 0 0 0 2px #1D6355;
+    }
+    .dark #map-wrapper:focus-visible {
+      box-shadow: 0 0 0 2px #5BB5A2;
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink dark:bg-darkbg dark:text-darkink font-sans antialiased selection:bg-accent/15 selection:text-accent dark:selection:bg-accentdark/20 dark:selection:text-accentdark transition-colors duration-200">
+  <!-- Accessible Skip to Content Link -->
+  <a href="#experience" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-accent focus:text-white focus:font-mono focus:text-xs">
+    Skip to content
+  </a>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-hairline dark:border-darkhairline bg-paper/90 dark:bg-darkbg/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-7 h-7 rounded-sm border border-ink dark:border-darkink text-ink dark:text-darkink font-mono font-semibold text-xs flex items-center justify-center tracking-tight group-hover:bg-ink group-hover:text-paper dark:group-hover:bg-darkink dark:group-hover:text-darkbg transition-colors">
+          BJ
+        </span>
+        <span class="font-serif font-medium text-lg tracking-tight text-ink dark:text-darkink">Bhavya Jain</span>
+      </a>
+
+      <!-- Nav Links (Desktop) -->
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-1 text-[13px] font-medium text-ink2 dark:text-darkink2">
+        <a href="#experience" class="px-2.5 py-1.5 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Experience</a>
+        <a href="#projects" class="px-2.5 py-1.5 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Projects</a>
+        <a href="#publications" class="px-2.5 py-1.5 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Publications</a>
+        <a href="#skills" class="px-2.5 py-1.5 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Skills</a>
+        <a href="#awards" class="px-2.5 py-1.5 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Awards</a>
+        <a href="#hobbies" class="px-2.5 py-1.5 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Hobbies</a>
+        <a href="#contact" class="px-2.5 py-1.5 rounded-sm hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Altitude Meter, Theme Toggle, Fly the Map -->
+      <div class="flex items-center gap-2">
+        <!-- Live Scroll-Linked Altitude Meter -->
+        <div id="page-alt-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface font-mono text-[11px] text-ink2 dark:text-darkink2 tabular-nums">
+          <span>Page alt <strong id="page-alt-val" class="text-ink dark:text-darkink font-medium">0 m</strong> · Max 122 m</span>
+        </div>
+
+        <!-- Dark/Light Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle Dark Mode" class="p-1.5 rounded-sm border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface text-ink2 dark:text-darkink2 hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Fly the Map CTA -->
+        <button id="fly-map-btn" type="button" class="px-3 py-1.5 rounded-sm bg-ink dark:bg-darkink text-paper dark:text-darkbg font-mono text-xs font-medium hover:bg-accent dark:hover:bg-accentdark dark:hover:text-darkbg transition-colors">
+          Fly the map
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section: Editorial Identity Header + Interactive Topographic Drone Map -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-12">
+      <!-- Recruiter-Ready Editorial Identity Strip -->
+      <div class="pb-6 mb-6 border-b border-hairline dark:border-darkhairline">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+          <div class="space-y-2.5">
+            <h1 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-ink dark:text-darkink">
+              Bhavya Jain
+            </h1>
+            <p class="text-sm sm:text-base text-ink2 dark:text-darkink2 max-w-3xl leading-relaxed">
+              MSc Candidate in Computational Science &amp; Engineering (4.0/4.0 GPA) · Optimization, Machine Learning &amp; Scientific Computing
+            </p>
+            <!-- Key Facts Line -->
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 font-mono text-xs text-muted dark:text-darkmuted">
+              <span class="text-ink dark:text-darkink font-medium">4.0/4.0 GPA</span>
+              <span>·</span>
+              <span class="text-ink dark:text-darkink font-medium">Q1 Journal + 2 CRAN Packages</span>
+              <span>·</span>
+              <span class="text-ink dark:text-darkink font-medium">$63k+ Merit Awards</span>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="#experience" class="px-4 py-2 rounded-sm bg-ink dark:bg-darkink text-paper dark:text-darkbg text-xs font-mono font-medium hover:bg-accent dark:hover:bg-accentdark dark:hover:text-darkbg transition-colors">
+              Jump to Experience ↓
+            </a>
+            <button id="hero-copy-email" type="button" class="px-4 py-2 rounded-sm border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface text-ink dark:text-darkink text-xs font-mono font-medium hover:border-accent dark:hover:border-accentdark hover:text-accent dark:hover:text-accentdark transition-colors">
+              Copy Email
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Topographic Drone Map Container -->
+      <div id="map-wrapper" tabindex="0" role="region" aria-label="Interactive Drone Portfolio Map. Click anywhere to fly, or use WASD and Arrow keys when focused." class="relative rounded-md border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface overflow-hidden">
+        <!-- Top Telemetry HUD Bar -->
+        <div class="relative z-20 flex flex-nowrap items-center justify-between gap-2 px-3 py-2 bg-surface/95 dark:bg-darksurface/95 border-b border-hairline dark:border-darkhairline overflow-x-auto whitespace-nowrap">
+          <!-- Telemetry Readouts -->
+          <div class="flex flex-nowrap items-center gap-2.5 font-mono text-[11px] tabular-nums shrink-0">
+            <div class="flex items-center gap-1">
+              <span class="text-muted dark:text-darkmuted">ALT</span>
+              <span id="hud-alt" class="font-medium text-ink dark:text-darkink w-9">0 m</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-muted dark:text-darkmuted">SPD</span>
+              <span id="hud-spd" class="font-medium text-ink dark:text-darkink w-14">0 km/h</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-muted dark:text-darkmuted">HDG</span>
+              <span id="hud-hdg" class="font-medium text-ink dark:text-darkink w-8">000°</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-muted dark:text-darkmuted">BAT</span>
+              <div class="flex items-center gap-1">
+                <div class="w-9 h-1.5 rounded-sm bg-subtle dark:bg-darksubtle overflow-hidden border border-hairline dark:border-darkhairline">
+                  <div id="hud-bat-bar" class="h-full bg-accent dark:bg-accentdark transition-all duration-200" style="width: 100%"></div>
+                </div>
+                <span id="hud-bat" class="font-medium text-accent dark:text-accentdark w-8">100%</span>
+              </div>
+            </div>
+            <span id="hud-status" class="w-36 truncate text-center px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle text-ink dark:text-darkink border border-hairline dark:border-darkhairline text-[11px] font-medium">
+              Landed: HOME
+            </span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-nowrap items-center gap-1.5 shrink-0">
+            <button id="btn-mission" type="button" class="px-2 py-1 rounded-sm border border-ochre/40 dark:border-ochredark/40 bg-ochre/10 dark:bg-ochredark/10 hover:bg-ochre/20 dark:hover:bg-ochredark/20 text-ochre dark:text-ochredark font-mono text-[11px] font-medium transition-colors shrink-0">
+              Start a mission (M)
+            </button>
+            <button id="btn-photo" type="button" class="px-2 py-1 rounded-sm border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg hover:border-accent dark:hover:border-accentdark text-ink dark:text-darkink font-mono text-[11px] font-medium transition-colors shrink-0">
+              Take photo (P)
+            </button>
+            <button id="btn-home" type="button" class="px-2 py-1 rounded-sm border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg hover:border-accent dark:hover:border-accentdark text-ink dark:text-darkink font-mono text-[11px] font-medium transition-colors shrink-0">
+              Return home (H)
+            </button>
+            <button id="btn-report" type="button" class="px-2 py-1 rounded-sm bg-ink dark:bg-darkink hover:bg-accent dark:hover:bg-accentdark text-paper dark:text-darkbg font-mono text-[11px] font-medium transition-colors flex items-center gap-1.5 shrink-0">
+              <span>Survey report</span>
+              <span id="photo-count-badge" class="px-1.5 rounded-sm bg-accent dark:bg-darkbg text-white dark:text-darkink text-[10px] font-semibold">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Canvas Viewport -->
+        <div id="canvas-container" class="relative w-full h-[380px] sm:h-[460px] md:h-[500px] select-none cursor-crosshair">
+          <canvas id="drone-canvas" class="block w-full h-full"></canvas>
+
+          <!-- Shutter Flash Overlay -->
+          <div id="shutter-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0"></div>
+
+          <!-- Mission Live Overlay (visible when mission active) -->
+          <div id="mission-banner" class="hidden absolute top-3 left-3 z-10 px-3 py-2 rounded-sm bg-surface/95 dark:bg-darksurface/95 border border-ochre/60 dark:border-ochredark/60 font-mono text-xs space-y-0.5 tabular-nums">
+            <div class="text-ochre dark:text-ochredark font-semibold tracking-wide">
+              OPTIMIZATION RECON MISSION
+            </div>
+            <div class="text-ink2 dark:text-darkink2">
+              Waypoints: <strong id="mission-wp-count" class="text-ink dark:text-darkink">0/5</strong> · Time: <strong id="mission-time" class="text-ink dark:text-darkink">0.0s</strong> · Dist: <strong id="mission-dist" class="text-ink dark:text-darkink">0 m</strong>
+            </div>
+          </div>
+
+          <!-- Low Battery Warning Toast -->
+          <div id="low-bat-banner" class="hidden absolute top-3 right-3 z-10 px-3 py-2 rounded-sm bg-surface/95 dark:bg-darksurface/95 border border-ochre dark:border-ochredark flex items-center gap-2.5 text-xs font-mono text-ochre dark:text-ochredark">
+            <span>Low battery! Return to H pad.</span>
+            <button id="low-bat-rth" type="button" class="px-2 py-0.5 rounded-sm bg-ochre dark:bg-ochredark text-white dark:text-darkbg font-semibold hover:opacity-90">Auto-RTH</button>
+          </div>
+
+          <!-- Floating Pad Action Prompt (when hovering/landed on a section pad) -->
+          <div id="pad-prompt" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
+            <button id="pad-prompt-btn" type="button" class="px-4 py-2 rounded-sm bg-ink dark:bg-accentdark text-paper dark:text-darkbg font-mono text-xs sm:text-sm font-medium border border-ink dark:border-accentdark hover:opacity-95 transition-opacity flex items-center gap-2">
+              <span id="pad-prompt-text">Open EXPERIENCE</span>
+              <span class="px-1.5 py-0.5 rounded-sm bg-white/15 dark:bg-black/15 text-[10px]">Enter ↵</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Keyboard Controls & Hint Legend Strip -->
+        <div class="px-3 sm:px-4 py-2 bg-subtle/60 dark:bg-darksubtle/60 border-t border-hairline dark:border-darkhairline flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted dark:text-darkmuted">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span><strong class="text-ink dark:text-darkink font-medium">Click map</strong> Fly</span>
+            <span><strong class="text-ink dark:text-darkink font-medium">WASD / Arrows</strong> Steer</span>
+            <span><strong class="text-ink dark:text-darkink font-medium">Space</strong> Land / Take off</span>
+            <span><strong class="text-ink dark:text-darkink font-medium">Enter</strong> Open pad section</span>
+            <span><strong class="text-ink dark:text-darkink font-medium">P</strong> Photo</span>
+            <span><strong class="text-ink dark:text-darkink font-medium">H</strong> Home</span>
+            <span><strong class="text-ink dark:text-darkink font-medium">M</strong> Mission</span>
+          </div>
+          <span>Click map to focus keys</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 01: EXPERIENCE & EDUCATION
+    ========================================================== -->
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-hairline dark:border-darkhairline">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="px-2.5 py-1 rounded-sm bg-accent/10 dark:bg-accentdark/15 text-accent dark:text-accentdark border border-accent/25 dark:border-accentdark/30 font-mono text-xs font-semibold tracking-wide">PAD 01</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink dark:text-darkink">Experience &amp; Education</h2>
+      </div>
+
+      <!-- Education Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs text-accent dark:text-accentdark font-medium">Sep 2025 – May 2027 (Expected)</span>
+              <h3 class="text-lg font-semibold text-ink dark:text-darkink mt-0.5">McMaster University</h3>
+              <p class="text-sm text-ink2 dark:text-darkink2">MSc in Computational Science &amp; Engineering (Thesis-based)</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-sm bg-accent/10 dark:bg-accentdark/15 text-accent dark:text-accentdark font-mono text-xs font-semibold border border-accent/25 dark:border-accentdark/30">
+              GPA 4.0 / 4.0
+            </span>
+          </div>
+          <p class="text-xs text-muted dark:text-darkmuted mt-2.5 font-mono">A+ across all graduate courses · DeGroote Operations Management / CSE</p>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="font-mono text-xs text-accent dark:text-accentdark font-medium">Sep 2021 – Apr 2025</span>
+              <h3 class="text-lg font-semibold text-ink dark:text-darkink mt-0.5">University of Alberta</h3>
+              <p class="text-sm text-ink2 dark:text-darkink2">BSc with Specialization in Computing Science (With Distinction)</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle text-ink dark:text-darkink font-mono text-xs font-semibold border border-hairline dark:border-darkhairline">
+              GPA 3.6 / 4.0
+            </span>
+          </div>
+          <p class="text-xs text-muted dark:text-darkmuted mt-2.5 font-mono">Graduated With Distinction · Scotiabank URI Research Awardee</p>
+        </div>
+      </div>
+
+      <!-- Research & Teaching Experience Timeline -->
+      <div class="space-y-4">
+        <!-- Role 1 -->
+        <article class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+            <div>
+              <h3 class="text-lg font-semibold text-ink dark:text-darkink">Graduate Research Assistant</h3>
+              <p class="text-sm font-medium text-accent dark:text-accentdark">McMaster University · Supervised by <a href="https://scholar.google.ca/citations?user=dlBeRtcAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">Prof. Kai Huang</a></p>
+            </div>
+            <span class="font-mono text-xs text-muted dark:text-darkmuted">Sep 2025 – Present · Hamilton, ON</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-ink2 dark:text-darkink2 leading-relaxed">
+            <li>Formulated integer programming models and simulated annealing algorithms for the Nurse Scheduling Problem (NSP), integrating fairness metrics and operational uncertainty into scheduling algorithms.</li>
+            <li>Implemented a lookup table approach for fatigue constraints and applied right preconditioning, significantly optimizing computational solver efficiency.</li>
+          </ul>
+        </article>
+
+        <!-- Role 2 -->
+        <article class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+            <div>
+              <h3 class="text-lg font-semibold text-ink dark:text-darkink">Data Science Intern</h3>
+              <p class="text-sm font-medium text-accent dark:text-accentdark">COSSEE Labs, University of Alberta</p>
+            </div>
+            <span class="font-mono text-xs text-muted dark:text-darkmuted">Apr 2025 – Aug 2026 · Remote / Edmonton, AB</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-ink2 dark:text-darkink2 leading-relaxed">
+            <li>Co-authored an academic article in Peer Community Journal, 6, e104: <a href="https://doi.org/10.24072/pcjournal.809" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">https://doi.org/10.24072/pcjournal.809</a> and co-developed <a href="https://cran.r-project.org/web/packages/prepR4pcm/index.html" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">prepR4pcm</a>, an open-source R-package for taxonomic reconciliation with <a href="https://scholar.google.com/citations?user=9-pCZzcAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">Prof. Shinichi Nakagawa</a>.</li>
+            <li>Co-engineered <a href="https://itchyshin.github.io/pigauto/" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">pigauto</a> (published on CRAN), a machine learning R-package utilizing neural networks to predict traits across species, imputing missing phylogenetic data with 99%+ accuracy.</li>
+            <li>Co-engineered <a href="https://github.com/itchyshin/clade" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">Clade</a>, an open-source Julia artificial life simulator utilizing Reinforcement Learning and Genetic Algorithms to optimize agent behavioral diversity.</li>
+            <li>Built automated data scraping and optimization software for the lab, reducing data collection and preprocessing time by 40%.</li>
+          </ul>
+        </article>
+
+        <!-- Role 3 -->
+        <article class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+            <div>
+              <h3 class="text-lg font-semibold text-ink dark:text-darkink">Graduate Teaching Assistant &amp; Graduate Mentor</h3>
+              <p class="text-sm font-medium text-accent dark:text-accentdark">McMaster University</p>
+            </div>
+            <span class="font-mono text-xs text-muted dark:text-darkmuted">Sep 2025 – Present · Hamilton, ON</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-ink2 dark:text-darkink2 leading-relaxed">
+            <li>Facilitating interactive tutorials, grading, and office hours for undergraduate CS and numerical methods courses (COMPSCI 3X03, MECHTRON 3X03, SFWRENG 4X03, MATH 1LS3, MATH 1MP3, COMM 1DA3, COMM 2DA3) and mentoring undergraduate students in Python, ML, and Operations Research.</li>
+          </ul>
+        </article>
+
+        <!-- Role 4 -->
+        <article class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+            <div>
+              <h3 class="text-lg font-semibold text-ink dark:text-darkink">Undergraduate Research Assistant</h3>
+              <p class="text-sm font-medium text-accent dark:text-accentdark">University of Alberta</p>
+            </div>
+            <span class="font-mono text-xs text-muted dark:text-darkmuted">Jan 2024 – Apr 2025 · Edmonton, AB</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-ink2 dark:text-darkink2 leading-relaxed">
+            <li><strong class="text-ink dark:text-darkink font-semibold">Artificial Life &amp; RL (<a href="https://scholar.google.ca/citations?user=a93MQNQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">Prof. Vadim Bulitko</a>):</strong> Studied "loss of plasticity" in non-stationary multi-agent POMDPs using NetLogo, RL, and Genetic Algorithms, demonstrating faster immediate adaptation in linear policy networks vs. superior long-horizon stability in ReLU networks.</li>
+            <li><strong class="text-ink dark:text-darkink font-semibold">Computational Geometry (<a href="https://www.researchgate.net/profile/George-Tokarsky" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">Prof. George Tokarsky</a>, Scotiabank URI Award):</strong> Rebuilt mathematical billiards verification software for un-illuminable polygonal rooms using ray-tracing, achieving a 1,000× speedup and raising precision from 2 to 12 decimal places.</li>
+            <li><strong class="text-ink dark:text-darkink font-semibold">Combinatorial Game Theory (<a href="https://scholar.google.ca/citations?user=h-VFYuUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">Prof. Ryan Hayward</a>):</strong> Conducted comprehensive literature review and analysis on advanced topics in Combinatorial Game Theory (CGT) to support foundational research with Prof. Ryan Hayward. Leveraged CG Suite to rigorously verify CGT conjectures.</li>
+          </ul>
+        </article>
+
+        <!-- Role 5 -->
+        <article class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+            <div>
+              <h3 class="text-lg font-semibold text-ink dark:text-darkink">Teaching Assistant</h3>
+              <p class="text-sm font-medium text-accent dark:text-accentdark">University of Alberta</p>
+            </div>
+            <span class="font-mono text-xs text-muted dark:text-darkmuted">Sep 2023 – Apr 2025 · Edmonton, AB</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-ink2 dark:text-darkink2 leading-relaxed">
+            <li>Facilitated interactive tutorials, grading, and office hours for undergraduate CS courses (CMPUT 272, CMPUT 175).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02: PROJECTS (WITH INTERACTIVE FILTER TABS)
+    ========================================================== -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-hairline dark:border-darkhairline">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-sm bg-accent/10 dark:bg-accentdark/15 text-accent dark:text-accentdark border border-accent/25 dark:border-accentdark/30 font-mono text-xs font-semibold tracking-wide">PAD 02</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink dark:text-darkink">Selected Projects</h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="project-filters" class="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter projects by domain">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-sm text-xs font-mono font-medium bg-ink dark:bg-darkink text-paper dark:text-darkbg border border-ink dark:border-darkink transition-colors">All</button>
+          <button data-filter="optimization" class="filter-btn px-3 py-1.5 rounded-sm text-xs font-mono font-medium bg-surface dark:bg-darksurface border border-hairline dark:border-darkhairline text-ink2 dark:text-darkink2 hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Optimization</button>
+          <button data-filter="ml" class="filter-btn px-3 py-1.5 rounded-sm text-xs font-mono font-medium bg-surface dark:bg-darksurface border border-hairline dark:border-darkhairline text-ink2 dark:text-darkink2 hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Machine Learning</button>
+          <button data-filter="scicomp" class="filter-btn px-3 py-1.5 rounded-sm text-xs font-mono font-medium bg-surface dark:bg-darksurface border border-hairline dark:border-darkhairline text-ink2 dark:text-darkink2 hover:bg-subtle dark:hover:bg-darksubtle transition-colors">Scientific Computing</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Project 1 -->
+        <article data-tags="optimization" class="project-card rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6 flex flex-col justify-between hover:border-accent/50 dark:hover:border-accentdark/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-accentdark font-semibold">Optimization · MSc Thesis</span>
+              <span class="font-mono text-[11px] text-muted dark:text-darkmuted">Manuscript in Prep</span>
+            </div>
+            <h3 class="text-lg font-semibold text-ink dark:text-darkink mb-2">Hybrid Matheuristic Solver for Equitable Nurse Scheduling under Uncertainty</h3>
+            <p class="text-sm text-ink2 dark:text-darkink2 leading-relaxed mb-4">
+              Solves large-scale robust, fatigue-aware, equitable nurse scheduling instances under uncertainty where commercial MIP solvers time out. Combines Dantzig-Wolfe column generation, simulated annealing, and adaptive large neighborhood search.
+            </p>
+
+            <!-- NSP Demo Video Frame (16:9) with Graceful Fallback & Local Preview -->
+            <div class="relative aspect-video w-full rounded-md overflow-hidden border border-hairline dark:border-darkhairline bg-darkbg mb-4">
+              <video id="nsp-video" src="assets/nsp-demo.mp4" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
+              <div id="nsp-video-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-subtle dark:bg-darksubtle border-2 border-dashed border-hairline dark:border-darkhairline rounded-md">
+                <p class="font-mono text-xs text-ink2 dark:text-darkink2 max-w-xs mb-3">
+                  Place your NSP video at <code class="px-1.5 py-0.5 rounded-sm bg-paper dark:bg-darkbg text-accent dark:text-accentdark">assets/nsp-demo.mp4</code> (or update the <code class="px-1 py-0.5 rounded-sm bg-paper dark:bg-darkbg">&lt;video src&gt;</code> path).
+                </p>
+                <button id="nsp-local-btn" type="button" class="px-3 py-1.5 rounded-sm bg-ink dark:bg-darkink text-paper dark:text-darkbg font-mono text-xs font-medium hover:bg-accent dark:hover:bg-accentdark transition-colors">
+                  Preview local video file
+                </button>
+                <input id="nsp-local-input" type="file" accept="video/*" class="hidden" />
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline dark:border-darkhairline">
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Python</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Gurobi</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">MILP</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Dantzig-Wolfe CG</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">SA / ALNS</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Biomathematical ODEs</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article data-tags="ml scicomp" class="project-card rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6 flex flex-col justify-between hover:border-accent/50 dark:hover:border-accentdark/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-accentdark font-semibold">Reinforcement Learning · Julia</span>
+              <a href="https://github.com/itchyshin/clade" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent dark:text-accentdark hover:underline">GitHub ↗</a>
+            </div>
+            <h3 class="text-lg font-semibold text-ink dark:text-darkink mb-2">Clade: Multi-Agent Evolutionary RL Simulator</h3>
+            <p class="text-sm text-ink2 dark:text-darkink2 leading-relaxed mb-4">
+              Open-source artificial life simulation engine in Julia combining Reinforcement Learning and Genetic Algorithms to study emergent behavioral diversity and plasticity across non-stationary environments.
+            </p>
+
+            <!-- Clade GIF Frame (16:9) with Graceful Fallback & Local Preview -->
+            <div class="relative aspect-video w-full rounded-md overflow-hidden border border-hairline dark:border-darkhairline bg-darkbg mb-4">
+              <img id="clade-gif" src="assets/clade-demo.gif" alt="Clade multi-agent evolutionary RL simulation" loading="lazy" class="w-full h-full object-cover" />
+              <div id="clade-gif-fallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-subtle dark:bg-darksubtle border-2 border-dashed border-hairline dark:border-darkhairline rounded-md">
+                <p class="font-mono text-xs text-ink2 dark:text-darkink2 max-w-xs mb-3">
+                  Place your Clade GIF at <code class="px-1.5 py-0.5 rounded-sm bg-paper dark:bg-darkbg text-accent dark:text-accentdark">assets/clade-demo.gif</code> (or update the <code class="px-1 py-0.5 rounded-sm bg-paper dark:bg-darkbg">&lt;img src&gt;</code> path).
+                </p>
+                <button id="clade-local-btn" type="button" class="px-3 py-1.5 rounded-sm bg-ink dark:bg-darkink text-paper dark:text-darkbg font-mono text-xs font-medium hover:bg-accent dark:hover:bg-accentdark transition-colors">
+                  Preview local GIF
+                </button>
+                <input id="clade-local-input" type="file" accept="image/*" class="hidden" />
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline dark:border-darkhairline">
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Julia</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Reinforcement Learning</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Genetic Algorithms</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">DRAC HPC</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Unit Testing</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article data-tags="scicomp" class="project-card rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6 flex flex-col justify-between hover:border-accent/50 dark:hover:border-accentdark/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-ochre dark:text-ochredark font-semibold">Q1 Journal · CRAN v1.0.3</span>
+              <div class="flex items-center gap-2.5 font-mono text-xs">
+                <a href="https://doi.org/10.24072/pcjournal.809" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">DOI ↗</a>
+                <a href="https://CRAN.R-project.org/package=prepR4pcm" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">CRAN ↗</a>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold text-ink dark:text-darkink mb-2">prepR4pcm: Phylogenetic &amp; Taxonomic Data Reconciliation</h3>
+            <p class="text-sm text-ink2 dark:text-darkink2 leading-relaxed mb-4">
+              Published in Peer Community Journal (Vol. 6, e104, 2026) and on CRAN. Four-stage exact, normalized, taxonomic-synonym, and fuzzy reconciliation engine for comparative biology workflows.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline dark:border-darkhairline">
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">R</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">CRAN</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Fuzzy &amp; Synonym Matching</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Data Pipelines</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article data-tags="ml scicomp" class="project-card rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6 flex flex-col justify-between hover:border-accent/50 dark:hover:border-accentdark/50 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-accentdark font-semibold">Machine Learning · CRAN v0.11.1</span>
+              <a href="https://CRAN.R-project.org/package=pigauto" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent dark:text-accentdark hover:underline">CRAN ↗</a>
+            </div>
+            <h3 class="text-lg font-semibold text-ink dark:text-darkink mb-2">pigauto: Phylogenetic Imputation via Graph Auto-Encoders</h3>
+            <p class="text-sm text-ink2 dark:text-darkink2 leading-relaxed mb-4">
+              Published on CRAN. Maps mixed-type empirical traits (continuous, counts, binary, ordinal) into a shared latent space with spectral positional encodings (Lanczos / RSpectra) and held-out cell/species/clade calibration splits on Vulcan HPC.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline dark:border-darkhairline">
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">R</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">GNN Autoencoder</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Spectral Graph Theory</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">RSpectra</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Vulcan HPC</span>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article data-tags="scicomp optimization" class="project-card md:col-span-2 rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6 flex flex-col justify-between hover:border-accent/50 dark:hover:border-accentdark/50 transition-colors">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent dark:text-accentdark font-semibold">Scientific Computing · Scotiabank URI Award ($7,500)</span>
+              <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+                <a href="https://b1805.github.io/Exploring-Illuminability-Polygonal-Rooms-and-Light-Dynamics/" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accentdark hover:underline">Project Page ↗</a>
+                <a href="https://www.youtube.com/watch?v=WH2CB21kx2s" target="_blank" rel="noopener noreferrer" class="text-ochre dark:text-ochredark hover:underline">YouTube Demo ↗</a>
+              </div>
+            </div>
+            <h3 class="text-lg font-semibold text-ink dark:text-darkink mb-2">High-Precision Ray-Tracing Solver for Un-Illuminable Rooms</h3>
+            <p class="text-sm text-ink2 dark:text-darkink2 leading-relaxed mb-4">
+              Funded by the Scotiabank Undergraduate Research Initiative Award with Prof. George Tokarsky. Completely revamped legacy verification software for the mathematical billiards problem of un-illuminable polygonal rooms using ray-tracing, delivering a 1,000× speedup and increasing precision from 2 to 12 decimal places.
+            </p>
+
+            <!-- Embedded Interactive Room Finder -->
+            <div class="rounded-md border border-hairline dark:border-darkhairline bg-subtle/50 dark:bg-darksubtle/50 overflow-hidden mb-4">
+              <div class="px-3 sm:px-4 py-2 border-b border-hairline dark:border-darkhairline flex flex-wrap items-center justify-between gap-2 bg-subtle/70 dark:bg-darksubtle/70">
+                <a href="https://b1805.github.io/triangle_clicking/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-medium text-accent dark:text-accentdark hover:underline">
+                  Open Fullscreen ↗
+                </a>
+              </div>
+              <iframe
+                id="room-app-iframe"
+                src="https://b1805.github.io/triangle_clicking/"
+                title="Interactive Custom Room Finder"
+                class="w-full h-[560px] bg-white dark:bg-darkbg border-0"
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-3 border-t border-hairline dark:border-darkhairline">
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Ray-Tracing</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">Computational Geometry</span>
+            <span class="px-2 py-0.5 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-[11px] text-ink2 dark:text-darkink2">High-Precision Numerics</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03: PUBLICATIONS & OPEN-SOURCE SOFTWARE
+    ========================================================== -->
+    <section id="publications" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-hairline dark:border-darkhairline">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="px-2.5 py-1 rounded-sm bg-accent/10 dark:bg-accentdark/15 text-accent dark:text-accentdark border border-accent/25 dark:border-accentdark/30 font-mono text-xs font-semibold tracking-wide">PAD 03</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink dark:text-darkink">Publications &amp; Open-Source Software</h2>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Refereed Journal Article -->
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-ochre dark:text-ochredark font-semibold mb-3">Refereed Journal Article (Q1)</h3>
+          <p class="text-sm sm:text-base text-ink2 dark:text-darkink2 leading-relaxed">
+            Nakagawa, S., Ortega, S., Mizuno, A., Santos, E. S. A., Lagisz, M., <strong class="text-ink dark:text-darkink font-semibold underline decoration-accent/60 dark:decoration-accentdark/60 underline-offset-4">Jain, B.</strong>, Celeste, J. Jr., &amp; Poo Hernandez, S. (2026). <em>prepR4pcm: An R package for preparing data and trees for phylogenetic comparative methods.</em> Peer Community Journal, Volume 6, Article e104, 1–18.
+          </p>
+          <a href="https://doi.org/10.24072/pcjournal.809" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 font-mono text-xs text-accent dark:text-accentdark hover:underline">
+            https://doi.org/10.24072/pcjournal.809 ↗
+          </a>
+        </div>
+
+        <!-- Published Software & CRAN Packages -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <a href="https://CRAN.R-project.org/package=prepR4pcm" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5 hover:border-accent/50 dark:hover:border-accentdark/50 transition-colors">
+            <span class="font-mono text-[11px] text-accent dark:text-accentdark font-medium">CRAN Package · v1.0.3 (2026)</span>
+            <h4 class="font-semibold text-ink dark:text-darkink mt-1 group-hover:text-accent dark:group-hover:text-accentdark transition-colors">prepR4pcm ↗</h4>
+            <p class="text-xs text-ink2 dark:text-darkink2 mt-1.5 leading-relaxed">Automated four-stage species-name &amp; phylogenetic tree reconciliation in R.</p>
+          </a>
+
+          <a href="https://CRAN.R-project.org/package=pigauto" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5 hover:border-accent/50 dark:hover:border-accentdark/50 transition-colors">
+            <span class="font-mono text-[11px] text-accent dark:text-accentdark font-medium">CRAN Package · v0.11.1 (2026)</span>
+            <h4 class="font-semibold text-ink dark:text-darkink mt-1 group-hover:text-accent dark:group-hover:text-accentdark transition-colors">pigauto ↗</h4>
+            <p class="text-xs text-ink2 dark:text-darkink2 mt-1.5 leading-relaxed">Phylogenetic imputation via spectral Graph Neural Network autoencoders.</p>
+          </a>
+
+          <a href="https://github.com/itchyshin/clade" target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-5 hover:border-accent/50 dark:hover:border-accentdark/50 transition-colors">
+            <span class="font-mono text-[11px] text-accent dark:text-accentdark font-medium">Open-Source Julia Engine (2026)</span>
+            <h4 class="font-semibold text-ink dark:text-darkink mt-1 group-hover:text-accent dark:group-hover:text-accentdark transition-colors">Clade: Agentic Simulator ↗</h4>
+            <p class="text-xs text-ink2 dark:text-darkink2 mt-1.5 leading-relaxed">Multi-agent artificial life simulator combining RL and Genetic Algorithms.</p>
+          </a>
+        </div>
+
+        <!-- Manuscripts in Preparation -->
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-muted dark:text-darkmuted font-semibold mb-3">Manuscripts in Preparation</h3>
+          <ul class="space-y-2.5 text-sm text-ink2 dark:text-darkink2 list-disc pl-5">
+            <li><em>Hybrid Column-Generation &amp; Metaheuristic Optimization for Equitable, Fatigue-Aware Nurse Scheduling under Budgeted Uncertainty.</em></li>
+            <li><em>Spectral Graph Neural Network Autoencoders for Mixed-Type Phylogenetic Trait Imputation (pigauto).</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04: SKILLS
+    ========================================================== -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-hairline dark:border-darkhairline">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="px-2.5 py-1 rounded-sm bg-accent/10 dark:bg-accentdark/15 text-accent dark:text-accentdark border border-accent/25 dark:border-accentdark/30 font-mono text-xs font-semibold tracking-wide">PAD 04</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink dark:text-darkink">Technical Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Card 1 -->
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6">
+          <h3 class="font-semibold text-ink dark:text-darkink mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-accent dark:bg-accentdark"></span>
+            Programming Languages
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Python</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">C / C++</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Julia</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">R</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">MATLAB</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Java</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">HTML / CSS</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">JavaScript</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6">
+          <h3 class="font-semibold text-ink dark:text-darkink mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-accent dark:bg-accentdark"></span>
+            Optimization &amp; Operations Research
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Gurobi</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">CPLEX</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">HiGHS</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">COIN-OR</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">MILP</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Dantzig-Wolfe Decomposition</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Column Generation</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">ALNS</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Simulated Annealing</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Robust Optimization</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6">
+          <h3 class="font-semibold text-ink dark:text-darkink mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-ochre dark:bg-ochredark"></span>
+            Machine Learning &amp; AI
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">PyTorch</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Scikit-learn</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Keras</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Graph Neural Networks (GNNs)</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Reinforcement Learning</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Genetic Algorithms</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">NumPy</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Pandas</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Matplotlib</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">RSpectra</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6">
+          <h3 class="font-semibold text-ink dark:text-darkink mb-3 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-ochre dark:bg-ochredark"></span>
+            Scientific Computing &amp; Engineering
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">HPC (Vulcan, DRAC)</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Ray-Tracing</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Numerical Methods</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">CRAN Package Development</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Git</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">Unit Testing</span>
+            <span class="px-2.5 py-1 rounded-sm bg-subtle dark:bg-darksubtle border border-hairline dark:border-darkhairline font-mono text-xs text-ink2 dark:text-darkink2">LaTeX</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 05: AWARDS & SCHOLARSHIPS
+    ========================================================== -->
+    <section id="awards" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-hairline dark:border-darkhairline">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-sm bg-accent/10 dark:bg-accentdark/15 text-accent dark:text-accentdark border border-accent/25 dark:border-accentdark/30 font-mono text-xs font-semibold tracking-wide">PAD 05</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink dark:text-darkink">Awards &amp; Scholarships</h2>
+        </div>
+        <span class="inline-flex items-center px-3 py-1 rounded-sm bg-accent/10 dark:bg-accentdark/15 text-accent dark:text-accentdark border border-accent/25 dark:border-accentdark/30 font-mono text-xs font-semibold tabular-nums">
+          Total Merit Funding: $63,000+ CAD
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-semibold text-sm text-ink dark:text-darkink">Graduate Research Scholarship</h3>
+            <p class="font-mono text-xs text-muted dark:text-darkmuted mt-0.5">McMaster University · 2025–2027</p>
+          </div>
+          <span class="font-mono text-sm font-semibold text-accent dark:text-accentdark tabular-nums shrink-0">$20,000</span>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-semibold text-sm text-ink dark:text-darkink">Graduate Tuition Scholarship</h3>
+            <p class="font-mono text-xs text-muted dark:text-darkmuted mt-0.5">McMaster University · 2025–2027</p>
+          </div>
+          <span class="font-mono text-sm font-semibold text-accent dark:text-accentdark tabular-nums shrink-0">$10,000</span>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-semibold text-sm text-ink dark:text-darkink">International Student Scholarship (Renewable)</h3>
+            <p class="font-mono text-xs text-muted dark:text-darkmuted mt-0.5">University of Alberta · 2021–2025</p>
+          </div>
+          <span class="font-mono text-sm font-semibold text-accent dark:text-accentdark tabular-nums shrink-0">$9,000</span>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-semibold text-sm text-ink dark:text-darkink">Graduate Department Scholarship</h3>
+            <p class="font-mono text-xs text-muted dark:text-darkmuted mt-0.5">McMaster University · 2025–2027</p>
+          </div>
+          <span class="font-mono text-sm font-semibold text-accent dark:text-accentdark tabular-nums shrink-0">$8,000</span>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-semibold text-sm text-ink dark:text-darkink">Scotiabank Undergraduate Research Initiative (URI) Award</h3>
+            <p class="font-mono text-xs text-muted dark:text-darkmuted mt-0.5">University of Alberta · 2024</p>
+          </div>
+          <span class="font-mono text-sm font-semibold text-accent dark:text-accentdark tabular-nums shrink-0">$7,500</span>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-semibold text-sm text-ink dark:text-darkink">Faculty of Engineering Gold Standard Scholarship</h3>
+            <p class="font-mono text-xs text-muted dark:text-darkmuted mt-0.5">University of Alberta · 2021</p>
+          </div>
+          <span class="font-mono text-sm font-semibold text-accent dark:text-accentdark tabular-nums shrink-0">$3,000</span>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-semibold text-sm text-ink dark:text-darkink">University of Alberta Gold Standard Scholarship (Top 5%)</h3>
+            <p class="font-mono text-xs text-muted dark:text-darkmuted mt-0.5">University of Alberta · 2021</p>
+          </div>
+          <span class="font-mono text-sm font-semibold text-accent dark:text-accentdark tabular-nums shrink-0">$3,000</span>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-4 flex items-center justify-between gap-3">
+          <div>
+            <h3 class="font-semibold text-sm text-ink dark:text-darkink">University of Alberta International Country Scholarship</h3>
+            <p class="font-mono text-xs text-muted dark:text-darkmuted mt-0.5">University of Alberta · 2021</p>
+          </div>
+          <span class="font-mono text-sm font-semibold text-accent dark:text-accentdark tabular-nums shrink-0">$2,500</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: HOBBIES
+    ========================================================== -->
+    <section id="hobbies" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-hairline dark:border-darkhairline">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-muted dark:text-darkmuted">Beyond the Terminal</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink dark:text-darkink mt-1">Hobbies &amp; Interests</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6">
+          <div class="text-2xl mb-3">🏸</div>
+          <h3 class="font-semibold text-ink dark:text-darkink mb-1.5">Competitive Badminton</h3>
+          <p class="text-sm text-ink2 dark:text-darkink2 leading-relaxed">
+            School varsity competitor (Grades 5–12) with 3 Gold, 2 Silver, and 1 Bronze medals.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6">
+          <div class="text-2xl mb-3">🗺️</div>
+          <h3 class="font-semibold text-ink dark:text-darkink mb-1.5">Traveler</h3>
+          <p class="text-sm text-ink2 dark:text-darkink2 leading-relaxed">
+            I love exploring new places and cultures, which broadens my perspective.
+          </p>
+        </div>
+
+        <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-6">
+          <div class="text-2xl mb-3">🌈</div>
+          <h3 class="font-semibold text-ink dark:text-darkink mb-1.5">Queer History Research</h3>
+          <p class="text-sm text-ink2 dark:text-darkink2 leading-relaxed">
+            I love researching local queer history and documenting the stories of LGBTQ+ community members.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 06 / H PAD: CONTACT
+    ========================================================== -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20 border-t border-hairline dark:border-darkhairline">
+      <div class="rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface p-8 sm:p-12 text-center">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-md border-2 border-accent/60 dark:border-accentdark/60 bg-accent/10 dark:bg-accentdark/15 font-mono text-2xl font-bold text-accent dark:text-accentdark mb-5">
+          H
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-ink dark:text-darkink mb-3">
+          Let's build something!
+        </h2>
+        <p class="text-sm sm:text-base text-ink2 dark:text-darkink2 max-w-xl mx-auto mb-7 leading-relaxed">
+          Open to Research Scientist, Optimization, Machine Learning, and Quantitative Engineering roles. The fastest way to reach me is email.
+        </p>
+
+        <!-- Email Box + Copy -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 p-2 rounded-md border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg mb-6">
+          <span class="px-3 py-1.5 font-mono text-sm sm:text-base font-medium text-ink dark:text-darkink">
+            jainb6@mcmaster.ca
+          </span>
+          <button id="footer-copy-email" type="button" class="px-3.5 py-1.5 rounded-sm bg-ink dark:bg-darkink text-paper dark:text-darkbg font-mono text-xs font-medium hover:bg-accent dark:hover:bg-accentdark transition-colors">
+            Copy
+          </button>
+          <a href="mailto:jainb6@mcmaster.ca" class="px-3.5 py-1.5 rounded-sm border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface text-ink dark:text-darkink font-mono text-xs font-medium hover:border-accent dark:hover:border-accentdark hover:text-accent dark:hover:text-accentdark transition-colors">
+            Send Email ↗
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-mono">
+          <a href="https://github.com/b1805" target="_blank" rel="noopener noreferrer" class="text-ink2 dark:text-darkink2 hover:text-ink dark:hover:text-darkink transition-colors">
+            GitHub (@b1805) ↗
+          </a>
+          <span class="text-hairline dark:text-darkhairline">·</span>
+          <button id="back-to-map-btn" type="button" class="text-accent dark:text-accentdark hover:underline">
+            Back to map ↑
+          </button>
+        </div>
+      </div>
+
+      <footer class="mt-8 text-center font-mono text-xs text-muted dark:text-darkmuted">
+        © 2026 Bhavya Jain
+      </footer>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SURVEY REPORT MODAL (MISSION STATS & AERIAL PHOTO GALLERY)
+  ========================================================== -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 dark:bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-lg border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-hairline dark:border-darkhairline flex items-center justify-between">
+        <div>
+          <h3 id="report-modal-title" class="font-serif text-xl font-medium text-ink dark:text-darkink">Aerial Survey Report</h3>
+          <p class="font-mono text-xs text-muted dark:text-darkmuted">Recon Mission Telemetry &amp; Captured Frames</p>
+        </div>
+        <button id="close-report-modal" type="button" aria-label="Close modal" class="p-1.5 rounded-sm text-muted hover:text-ink dark:hover:text-darkink hover:bg-subtle dark:hover:bg-darksubtle transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-6">
+        <!-- Mission Telemetry Summary -->
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-muted dark:text-darkmuted mb-2.5">Latest Recon Mission</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-md border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg p-3">
+              <div class="font-mono text-[10px] text-muted dark:text-darkmuted">WAYPOINTS</div>
+              <div id="rep-wp" class="font-mono text-lg font-semibold text-ink dark:text-darkink mt-0.5 tabular-nums">—</div>
+            </div>
+            <div class="rounded-md border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg p-3">
+              <div class="font-mono text-[10px] text-muted dark:text-darkmuted">FLIGHT TIME</div>
+              <div id="rep-time" class="font-mono text-lg font-semibold text-ink dark:text-darkink mt-0.5 tabular-nums">—</div>
+            </div>
+            <div class="rounded-md border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg p-3">
+              <div class="font-mono text-[10px] text-muted dark:text-darkmuted">DIST FLOWN</div>
+              <div id="rep-dist" class="font-mono text-lg font-semibold text-ink dark:text-darkink mt-0.5 tabular-nums">—</div>
+            </div>
+            <div class="rounded-md border border-accent/30 dark:border-accentdark/30 bg-accent/10 dark:bg-accentdark/15 p-3">
+              <div class="font-mono text-[10px] text-accent dark:text-accentdark">TSP OPTIMALITY</div>
+              <div id="rep-opt" class="font-mono text-lg font-semibold text-accent dark:text-accentdark mt-0.5 tabular-nums">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Captured Photos Gallery -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-muted dark:text-darkmuted">Captured Aerial Photos</h4>
+            <span id="rep-photo-hint" class="font-mono text-[11px] text-muted dark:text-darkmuted">Press P while flying to snap a frame</span>
+          </div>
+          <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+          <p id="no-photos-msg" class="text-sm text-muted dark:text-darkmuted italic py-6 text-center border border-dashed border-hairline dark:border-darkhairline rounded-md">
+            No aerial photos captured yet. Click "Take photo (P)" on the map!
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 border-t border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg flex justify-end">
+        <button id="keep-flying-btn" type="button" class="px-4 py-2 rounded-sm bg-ink dark:bg-darkink text-paper dark:text-darkbg font-mono text-xs font-medium hover:bg-accent dark:hover:bg-accentdark transition-colors">
+          Close &amp; Keep Flying
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION SCRIPT: THEME, FILTERS, CLIPBOARD, DRONE ENGINE
+  ========================================================== -->
+  <script>
+    (() => {
+      // ---------------------------------------------------------
+      // 1. THEME TOGGLE (Light Default + Dark Mode Support)
+      // ---------------------------------------------------------
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+
+      function isDarkMode() {
+        return htmlEl.classList.contains('dark');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+      });
+
+      // ---------------------------------------------------------
+      // 2. LIVE SCROLL-LINKED ALTITUDE METER
+      // ---------------------------------------------------------
+      const pageAltVal = document.getElementById('page-alt-val');
+      function updateScrollAltitude() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        const altMeters = Math.round(ratio * 122);
+        pageAltVal.textContent = `${altMeters} m`;
+      }
+      window.addEventListener('scroll', updateScrollAltitude, { passive: true });
+      updateScrollAltitude();
+
+      // ---------------------------------------------------------
+      // 3. COPY EMAIL (iFrame-safe via execCommand)
+      // ---------------------------------------------------------
+      function copyEmailWithFeedback(btn, defaultLabel) {
+        const email = 'jainb6@mcmaster.ca';
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = email;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          btn.textContent = 'Copied!';
+          setTimeout(() => {
+            btn.textContent = defaultLabel;
+          }, 1800);
+        } catch (err) {
+          btn.textContent = email;
+        }
+      }
+
+      const heroCopyBtn = document.getElementById('hero-copy-email');
+      const footerCopyBtn = document.getElementById('footer-copy-email');
+      heroCopyBtn.addEventListener('click', () => copyEmailWithFeedback(heroCopyBtn, 'Copy Email'));
+      footerCopyBtn.addEventListener('click', () => copyEmailWithFeedback(footerCopyBtn, 'Copy'));
+
+      // Scroll back to map buttons
+      function scrollToMap() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => document.getElementById('map-wrapper').focus({ preventScroll: true }), 400);
+      }
+      document.getElementById('fly-map-btn').addEventListener('click', scrollToMap);
+      document.getElementById('back-to-map-btn').addEventListener('click', scrollToMap);
+
+      // ---------------------------------------------------------
+      // 4. PROJECT CATEGORY FILTER TABS
+      // ---------------------------------------------------------
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            b.className = 'filter-btn px-3 py-1.5 rounded-sm text-xs font-mono font-medium bg-surface dark:bg-darksurface border border-hairline dark:border-darkhairline text-ink2 dark:text-darkink2 hover:bg-subtle dark:hover:bg-darksubtle transition-colors';
+          });
+          btn.className = 'filter-btn px-3 py-1.5 rounded-sm text-xs font-mono font-medium bg-ink dark:bg-darkink text-paper dark:text-darkbg border border-ink dark:border-darkink transition-colors';
+
+          projectCards.forEach((card) => {
+            const tags = (card.dataset.tags || '').split(' ');
+            if (filter === 'all' || tags.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 4B. PROJECT MEDIA FALLBACKS & LOCAL PREVIEW
+      // ---------------------------------------------------------
+      const nspVideo = document.getElementById('nsp-video');
+      const nspFallback = document.getElementById('nsp-video-fallback');
+      const nspLocalBtn = document.getElementById('nsp-local-btn');
+      const nspLocalInput = document.getElementById('nsp-local-input');
+
+      if (nspVideo && nspFallback) {
+        nspVideo.addEventListener('error', () => {
+          nspFallback.classList.remove('hidden');
+        });
+        nspLocalBtn.addEventListener('click', () => nspLocalInput.click());
+        nspLocalInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          nspVideo.src = URL.createObjectURL(file);
+          nspFallback.classList.add('hidden');
+          nspVideo.play().catch(() => {});
+        });
+      }
+
+      const cladeGif = document.getElementById('clade-gif');
+      const cladeFallback = document.getElementById('clade-gif-fallback');
+      const cladeLocalBtn = document.getElementById('clade-local-btn');
+      const cladeLocalInput = document.getElementById('clade-local-input');
+
+      if (cladeGif && cladeFallback) {
+        cladeGif.addEventListener('error', () => {
+          cladeFallback.classList.remove('hidden');
+        });
+        cladeLocalBtn.addEventListener('click', () => cladeLocalInput.click());
+        cladeLocalInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          cladeGif.src = URL.createObjectURL(file);
+          cladeFallback.classList.add('hidden');
+        });
+      }
+
+      // ---------------------------------------------------------
+      // 5. INTERACTIVE TOPOGRAPHIC DRONE MAP ENGINE (HTML5 CANVAS)
+      // ---------------------------------------------------------
+      const mapWrapper = document.getElementById('map-wrapper');
+      const canvasContainer = document.getElementById('canvas-container');
+      const canvas = document.getElementById('drone-canvas');
+      const ctx = canvas.getContext('2d');
+
+      // HUD Elements
+      const hudAlt = document.getElementById('hud-alt');
+      const hudSpd = document.getElementById('hud-spd');
+      const hudHdg = document.getElementById('hud-hdg');
+      const hudBat = document.getElementById('hud-bat');
+      const hudBatBar = document.getElementById('hud-bat-bar');
+      const hudStatus = document.getElementById('hud-status');
+      const padPrompt = document.getElementById('pad-prompt');
+      const padPromptBtn = document.getElementById('pad-prompt-btn');
+      const padPromptText = document.getElementById('pad-prompt-text');
+      const shutterFlash = document.getElementById('shutter-flash');
+      const missionBanner = document.getElementById('mission-banner');
+      const missionWpCount = document.getElementById('mission-wp-count');
+      const missionTimeEl = document.getElementById('mission-time');
+      const missionDistEl = document.getElementById('mission-dist');
+      const lowBatBanner = document.getElementById('low-bat-banner');
+      const btnMission = document.getElementById('btn-mission');
+      const btnPhoto = document.getElementById('btn-photo');
+      const btnHome = document.getElementById('btn-home');
+      const btnReport = document.getElementById('btn-report');
+      const photoCountBadge = document.getElementById('photo-count-badge');
+
+      // Modal Elements
+      const reportModal = document.getElementById('report-modal');
+      const closeReportModal = document.getElementById('close-report-modal');
+      const keepFlyingBtn = document.getElementById('keep-flying-btn');
+      const photoGallery = document.getElementById('photo-gallery');
+      const noPhotosMsg = document.getElementById('no-photos-msg');
+      const repWp = document.getElementById('rep-wp');
+      const repTime = document.getElementById('rep-time');
+      const repDist = document.getElementById('rep-dist');
+      const repOpt = document.getElementById('rep-opt');
+
+      // Normalized Landing Pads (cohesive cartographic survey markers)
+      const PADS = [
+        { id: 'home', code: 'H', label: 'HOME', section: null, nx: 0.50, ny: 0.52 },
+        { id: 'experience', code: '01', label: 'EXPERIENCE', section: '#experience', nx: 0.16, ny: 0.25 },
+        { id: 'projects', code: '02', label: 'PROJECTS', section: '#projects', nx: 0.48, ny: 0.19 },
+        { id: 'publications', code: '03', label: 'PUBLICATIONS', section: '#publications', nx: 0.83, ny: 0.25 },
+        { id: 'skills', code: '04', label: 'SKILLS', section: '#skills', nx: 0.18, ny: 0.77 },
+        { id: 'awards', code: '05', label: 'AWARDS', section: '#awards', nx: 0.82, ny: 0.77 },
+        { id: 'contact', code: '06', label: 'CONTACT', section: '#contact', nx: 0.50, ny: 0.85 },
+      ];
+
+      // Subtle optimization graph edges between pads
+      const GRAPH_EDGES = [
+        [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6],
+        [1, 2], [2, 3], [1, 4], [3, 5], [4, 6], [5, 6]
+      ];
+
+      // Static decorative trees (normalized coords)
+      const TREES = [
+        { nx: 0.08, ny: 0.14, r: 9 }, { nx: 0.11, ny: 0.12, r: 7 }, { nx: 0.28, ny: 0.14, r: 8 },
+        { nx: 0.32, ny: 0.36, r: 9 }, { nx: 0.35, ny: 0.39, r: 7 }, { nx: 0.67, ny: 0.18, r: 9 },
+        { nx: 0.71, ny: 0.15, r: 7 }, { nx: 0.91, ny: 0.42, r: 10 }, { nx: 0.88, ny: 0.47, r: 8 },
+        { nx: 0.09, ny: 0.56, r: 9 }, { nx: 0.12, ny: 0.60, r: 7 }, { nx: 0.33, ny: 0.86, r: 9 },
+        { nx: 0.68, ny: 0.86, r: 8 }, { nx: 0.65, ny: 0.64, r: 7 }, { nx: 0.29, ny: 0.62, r: 8 }
+      ];
+
+      // Campus building blocks (normalized)
+      const BUILDINGS = [
+        { nx: 0.22, ny: 0.34, nw: 0.06, nh: 0.08 },
+        { nx: 0.58, ny: 0.28, nw: 0.07, nh: 0.07 },
+        { nx: 0.72, ny: 0.48, nw: 0.06, nh: 0.10 },
+        { nx: 0.24, ny: 0.68, nw: 0.07, nh: 0.06 },
+        { nx: 0.60, ny: 0.70, nw: 0.06, nh: 0.08 },
+        { nx: 0.37, ny: 0.24, nw: 0.05, nh: 0.06 }
+      ];
+
+      let width = 800;
+      let height = 460;
+      let dpr = window.devicePixelRatio || 1;
+
+      // Drone State
+      const drone = {
+        x: 400,
+        y: 230,
+        vx: 0,
+        vy: 0,
+        targetX: null,
+        targetY: null,
+        heading: 0,
+        alt: 0,
+        targetAlt: 0,
+        battery: 100,
+        rotorAngle: 0,
+        landedPad: PADS[0],
+        activePad: PADS[0],
+        trail: [],
+      };
+
+      const keys = {};
+
+      // Mission State
+      const mission = {
+        active: false,
+        waypoints: [],
+        startTime: 0,
+        elapsed: 0,
+        distancePx: 0,
+        optimalDistPx: 1,
+        lastReport: null,
+      };
+
+      const photos = [];
+
+      // Resize Canvas (HiDPI aware)
+      function resizeCanvas() {
+        const rect = canvasContainer.getBoundingClientRect();
+        const prevW = width || rect.width;
+        const prevH = height || rect.height;
+        width = Math.max(300, rect.width);
+        height = Math.max(300, rect.height);
+        dpr = window.devicePixelRatio || 1;
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        drone.x = (drone.x / prevW) * width;
+        drone.y = (drone.y / prevH) * height;
+        if (drone.targetX !== null) {
+          drone.targetX = (drone.targetX / prevW) * width;
+          drone.targetY = (drone.targetY / prevH) * height;
+        }
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      drone.x = PADS[0].nx * width;
+      drone.y = PADS[0].ny * height;
+
+      function getPadPos(pad) {
+        return { x: pad.nx * width, y: pad.ny * height };
+      }
+
+      function findNearbyPad(x, y, radius = 34) {
+        for (const pad of PADS) {
+          const p = getPadPos(pad);
+          if (Math.hypot(x - p.x, y - p.y) <= radius) return pad;
+        }
+        return null;
+      }
+
+      // Compute exact shortest open TSP tour from (startX, startY) visiting all waypoints
+      function computeOptimalTour(startX, startY, wps) {
+        const perms = [];
+        function permute(arr, m = []) {
+          if (arr.length === 0) {
+            perms.push(m);
+          } else {
+            for (let i = 0; i < arr.length; i++) {
+              const curr = arr.slice();
+              const next = curr.splice(i, 1);
+              permute(curr.slice(), m.concat(next));
+            }
+          }
+        }
+        permute(wps.map((_, idx) => idx));
+
+        let best = Infinity;
+        for (const order of perms) {
+          let d = 0;
+          let cx = startX, cy = startY;
+          for (const idx of order) {
+            d += Math.hypot(wps[idx].x - cx, wps[idx].y - cy);
+            cx = wps[idx].x;
+            cy = wps[idx].y;
+          }
+          if (d < best) best = d;
+        }
+        return best;
+      }
+
+      // Start or Abort Recon Mission
+      function toggleMission() {
+        if (mission.active) {
+          mission.active = false;
+          mission.waypoints = [];
+          missionBanner.classList.add('hidden');
+          btnMission.textContent = 'Start a mission (M)';
+          return;
+        }
+
+        const wps = [];
+        let attempts = 0;
+        while (wps.length < 5 && attempts < 200) {
+          attempts++;
+          const wx = (0.12 + Math.random() * 0.76) * width;
+          const wy = (0.14 + Math.random() * 0.72) * height;
+          const tooClose = wps.some((p) => Math.hypot(p.x - wx, p.y - wy) < 85);
+          if (!tooClose) {
+            wps.push({ x: wx, y: wy, visited: false, id: wps.length + 1 });
+          }
+        }
+
+        mission.active = true;
+        mission.waypoints = wps;
+        mission.startTime = performance.now();
+        mission.elapsed = 0;
+        mission.distancePx = 0;
+        mission.optimalDistPx = computeOptimalTour(drone.x, drone.y, wps);
+
+        if (drone.landedPad) {
+          drone.landedPad = null;
+          drone.targetAlt = 65;
+        }
+
+        missionBanner.classList.remove('hidden');
+        btnMission.textContent = 'Abort mission (M)';
+        updateMissionHUD();
+      }
+
+      function updateMissionHUD() {
+        const visited = mission.waypoints.filter((w) => w.visited).length;
+        missionWpCount.textContent = `${visited}/${mission.waypoints.length}`;
+        missionTimeEl.textContent = `${mission.elapsed.toFixed(1)}s`;
+        missionDistEl.textContent = `${Math.round(mission.distancePx * 0.45)} m`;
+      }
+
+      function completeMission() {
+        mission.active = false;
+        missionBanner.classList.add('hidden');
+        btnMission.textContent = 'Start a mission (M)';
+
+        const optRatio = Math.min(100, Math.round((mission.optimalDistPx / Math.max(1, mission.distancePx)) * 100));
+        mission.lastReport = {
+          waypoints: '5 / 5',
+          time: `${mission.elapsed.toFixed(1)}s`,
+          dist: `${Math.round(mission.distancePx * 0.45)} m`,
+          optimality: `${optRatio}%`,
+        };
+        openReportModal();
+      }
+
+      // Take Aerial Photo (cropped snapshot around drone)
+      function takePhoto() {
+        shutterFlash.classList.remove('animate-shutter');
+        void shutterFlash.offsetWidth;
+        shutterFlash.classList.add('animate-shutter');
+
+        try {
+          const snapSize = 200;
+          const off = document.createElement('canvas');
+          off.width = snapSize;
+          off.height = snapSize;
+          const octx = off.getContext('2d');
+
+          const sx = Math.max(0, Math.min(canvas.width - snapSize * dpr, (drone.x - snapSize / 2) * dpr));
+          const sy = Math.max(0, Math.min(canvas.height - snapSize * dpr, (drone.y - snapSize / 2) * dpr));
+          const sw = Math.min(canvas.width, snapSize * dpr);
+          const sh = Math.min(canvas.height, snapSize * dpr);
+
+          octx.drawImage(canvas, sx, sy, sw, sh, 0, 0, snapSize, snapSize);
+
+          const hdgDeg = ((Math.round((drone.heading * 180) / Math.PI) % 360) + 360) % 360;
+          const photoObj = {
+            dataUrl: off.toDataURL('image/png'),
+            alt: Math.round(drone.alt),
+            hdg: String(hdgDeg).padStart(3, '0'),
+            coords: `${(43.2609 + (0.5 - drone.y / height) * 0.01).toFixed(4)}°N, ${(79.9192 + (0.5 - drone.x / width) * 0.01).toFixed(4)}°W`,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          };
+          photos.unshift(photoObj);
+          photoCountBadge.textContent = String(photos.length);
+        } catch (e) {
+          // Graceful fallback if canvas export restricted
+        }
+      }
+
+      // Return Home Autopilot
+      function returnHome() {
+        const homePos = getPadPos(PADS[0]);
+        drone.landedPad = null;
+        drone.targetAlt = 65;
+        drone.targetX = homePos.x;
+        drone.targetY = homePos.y;
+      }
+
+      // Open Survey Report Modal
+      function openReportModal() {
+        if (mission.lastReport) {
+          repWp.textContent = mission.lastReport.waypoints;
+          repTime.textContent = mission.lastReport.time;
+          repDist.textContent = mission.lastReport.dist;
+          repOpt.textContent = mission.lastReport.optimality;
+        }
+
+        photoGallery.innerHTML = '';
+        if (photos.length === 0) {
+          noPhotosMsg.classList.remove('hidden');
+        } else {
+          noPhotosMsg.classList.add('hidden');
+          photos.forEach((p, idx) => {
+            const card = document.createElement('div');
+            card.className = 'rounded-md border border-hairline dark:border-darkhairline bg-paper dark:bg-darkbg overflow-hidden';
+            card.innerHTML = `
+              <img src="${p.dataUrl}" alt="Aerial capture ${idx + 1}" class="w-full h-36 object-cover border-b border-hairline dark:border-darkhairline" />
+              <div class="p-2.5 flex items-center justify-between gap-2 font-mono text-[10px] text-ink2 dark:text-darkink2">
+                <div>
+                  <div class="font-medium text-ink dark:text-darkink">ALT ${p.alt}m · HDG ${p.hdg}°</div>
+                  <div>${p.coords}</div>
+                </div>
+                <a href="${p.dataUrl}" download="bhavya-drone-frame-${idx + 1}.png" class="px-2 py-1 rounded-sm border border-hairline dark:border-darkhairline bg-surface dark:bg-darksurface text-ink dark:text-darkink hover:border-accent dark:hover:border-accentdark hover:text-accent dark:hover:text-accentdark transition-colors">
+                  Save
+                </a>
+              </div>
+            `;
+            photoGallery.appendChild(card);
+          });
+        }
+        reportModal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        reportModal.classList.add('hidden');
+      }
+
+      btnMission.addEventListener('click', toggleMission);
+      btnPhoto.addEventListener('click', takePhoto);
+      btnHome.addEventListener('click', returnHome);
+      document.getElementById('low-bat-rth').addEventListener('click', returnHome);
+      btnReport.addEventListener('click', openReportModal);
+      closeReportModal.addEventListener('click', closeModal);
+      keepFlyingBtn.addEventListener('click', closeModal);
+      reportModal.addEventListener('click', (e) => {
+        if (e.target === reportModal) closeModal();
+      });
+
+      function openPadSection(pad) {
+        if (!pad || !pad.section) return;
+        const el = document.querySelector(pad.section);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      padPromptBtn.addEventListener('click', () => {
+        if (drone.activePad) openPadSection(drone.activePad);
+      });
+
+      // Click / Tap on Canvas
+      canvas.addEventListener('click', (e) => {
+        mapWrapper.focus({ preventScroll: true });
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+
+        const clickedPad = findNearbyPad(cx, cy, 28);
+        if (clickedPad) {
+          const p = getPadPos(clickedPad);
+          if (drone.landedPad && drone.landedPad.id === clickedPad.id && clickedPad.section) {
+            openPadSection(clickedPad);
+            return;
+          }
+          drone.landedPad = null;
+          drone.targetAlt = 65;
+          drone.targetX = p.x;
+          drone.targetY = p.y;
+          return;
+        }
+
+        drone.landedPad = null;
+        drone.targetAlt = 78;
+        drone.targetX = cx;
+        drone.targetY = cy;
+      });
+
+      // Keyboard Controls (only intercept when map has focus)
+      window.addEventListener('keydown', (e) => {
+        if (document.activeElement !== mapWrapper) return;
+
+        const key = e.key.toLowerCase();
+        if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(key)) {
+          e.preventDefault();
+        }
+        keys[key] = true;
+
+        if (key === ' ') {
+          if (drone.landedPad) {
+            drone.landedPad = null;
+            drone.targetAlt = 70;
+          } else {
+            const near = findNearbyPad(drone.x, drone.y, 40);
+            if (near) {
+              const p = getPadPos(near);
+              drone.x = p.x;
+              drone.y = p.y;
+              drone.vx = 0;
+              drone.vy = 0;
+              drone.targetX = null;
+              drone.targetY = null;
+              drone.landedPad = near;
+              drone.targetAlt = 0;
+            }
+          }
+        } else if (key === 'enter') {
+          if (drone.activePad && drone.activePad.section) {
+            openPadSection(drone.activePad);
+          }
+        } else if (key === 'p') {
+          takePhoto();
+        } else if (key === 'h') {
+          returnHome();
+        } else if (key === 'm') {
+          toggleMission();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        keys[e.key.toLowerCase()] = false;
+      });
+
+      // ---------------------------------------------------------
+      // 6. PHYSICS UPDATE & WARM TOPOGRAPHIC CARTOGRAPHIC RENDER
+      // ---------------------------------------------------------
+      let lastTime = performance.now();
+
+      function update(dt) {
+        const accel = 420;
+        let manualInput = false;
+        let ax = 0, ay = 0;
+
+        if (document.activeElement === mapWrapper) {
+          if (keys['arrowup'] || keys['w']) { ay -= accel; manualInput = true; }
+          if (keys['arrowdown'] || keys['s']) { ay += accel; manualInput = true; }
+          if (keys['arrowleft'] || keys['a']) { ax -= accel; manualInput = true; }
+          if (keys['arrowright'] || keys['d']) { ax += accel; manualInput = true; }
+        }
+
+        if (manualInput && drone.battery > 0) {
+          drone.landedPad = null;
+          drone.targetX = null;
+          drone.targetY = null;
+          drone.targetAlt = 78;
+          drone.vx += ax * dt;
+          drone.vy += ay * dt;
+        } else if (drone.targetX !== null && drone.battery > 0) {
+          const dx = drone.targetX - drone.x;
+          const dy = drone.targetY - drone.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 6) {
+            drone.targetX = null;
+            drone.targetY = null;
+            drone.vx *= 0.5;
+            drone.vy *= 0.5;
+            const near = findNearbyPad(drone.x, drone.y, 24);
+            if (near) {
+              const p = getPadPos(near);
+              drone.x = p.x;
+              drone.y = p.y;
+              drone.landedPad = near;
+              drone.targetAlt = 0;
+            }
+          } else {
+            const desiredSpeed = Math.min(230, dist * 3.2);
+            const dvx = (dx / dist) * desiredSpeed;
+            const dvy = (dy / dist) * desiredSpeed;
+            drone.vx += (dvx - drone.vx) * Math.min(1, dt * 6);
+            drone.vy += (dvy - drone.vy) * Math.min(1, dt * 6);
+          }
+        }
+
+        const damping = Math.pow(0.08, dt);
+        if (!manualInput && drone.targetX === null) {
+          drone.vx *= damping;
+          drone.vy *= damping;
+        } else {
+          drone.vx *= Math.pow(0.35, dt);
+          drone.vy *= Math.pow(0.35, dt);
+        }
+
+        const speed = Math.hypot(drone.vx, drone.vy);
+        const maxSpeed = 240;
+        if (speed > maxSpeed) {
+          drone.vx = (drone.vx / speed) * maxSpeed;
+          drone.vy = (drone.vy / speed) * maxSpeed;
+        }
+
+        const prevX = drone.x;
+        const prevY = drone.y;
+
+        if (!drone.landedPad) {
+          drone.x = Math.max(20, Math.min(width - 20, drone.x + drone.vx * dt));
+          drone.y = Math.max(20, Math.min(height - 20, drone.y + drone.vy * dt));
+        }
+
+        const stepDist = Math.hypot(drone.x - prevX, drone.y - prevY);
+
+        if (speed > 8) {
+          const targetHeading = Math.atan2(drone.vx, -drone.vy);
+          let diff = targetHeading - drone.heading;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          drone.heading += diff * Math.min(1, dt * 10);
+        }
+
+        drone.alt += (drone.targetAlt - drone.alt) * Math.min(1, dt * 4.5);
+        if (Math.abs(drone.alt - drone.targetAlt) < 0.3) drone.alt = drone.targetAlt;
+
+        const spinRate = drone.alt > 1 ? 26 : 3;
+        drone.rotorAngle += spinRate * dt;
+
+        if (stepDist > 1.5) {
+          drone.trail.push({ x: drone.x, y: drone.y });
+          if (drone.trail.length > 55) drone.trail.shift();
+        }
+
+        if (drone.landedPad && drone.landedPad.id === 'home') {
+          drone.battery = Math.min(100, drone.battery + 18 * dt);
+        } else if (drone.alt > 2) {
+          drone.battery = Math.max(0, drone.battery - (0.6 + (speed / maxSpeed) * 1.1) * dt);
+        }
+
+        if (drone.battery <= 20 && !(drone.landedPad && drone.landedPad.id === 'home')) {
+          lowBatBanner.classList.remove('hidden');
+        } else {
+          lowBatBanner.classList.add('hidden');
+        }
+
+        if (mission.active) {
+          mission.elapsed = (performance.now() - mission.startTime) / 1000;
+          mission.distancePx += stepDist;
+          let allVisited = true;
+          for (const wp of mission.waypoints) {
+            if (!wp.visited && Math.hypot(drone.x - wp.x, drone.y - wp.y) < 26) {
+              wp.visited = true;
+            }
+            if (!wp.visited) allVisited = false;
+          }
+          updateMissionHUD();
+          if (allVisited) completeMission();
+        }
+
+        const nearPad = drone.landedPad || findNearbyPad(drone.x, drone.y, 32);
+        drone.activePad = nearPad;
+        if (nearPad && nearPad.section) {
+          padPromptText.textContent = `Open ${nearPad.label}`;
+          padPrompt.classList.remove('hidden');
+        } else {
+          padPrompt.classList.add('hidden');
+        }
+
+        hudAlt.textContent = `${Math.round(drone.alt)} m`;
+        hudSpd.textContent = `${Math.round(speed * 0.22)} km/h`;
+        const hdgDeg = ((Math.round((drone.heading * 180) / Math.PI) % 360) + 360) % 360;
+        hudHdg.textContent = `${String(hdgDeg).padStart(3, '0')}°`;
+
+        const batPct = Math.round(drone.battery);
+        hudBat.textContent = `${batPct}%`;
+        hudBatBar.style.width = `${batPct}%`;
+        hudBatBar.className = `h-full transition-all duration-200 ${batPct > 35 ? 'bg-accent dark:bg-accentdark' : batPct > 15 ? 'bg-ochre dark:bg-ochredark' : 'bg-red-700 dark:bg-red-500'}`;
+
+        if (mission.active) {
+          hudStatus.textContent = 'Mission Active';
+        } else if (drone.landedPad && drone.landedPad.id === 'home' && batPct < 100) {
+          hudStatus.textContent = 'Recharging at Home';
+        } else if (drone.landedPad) {
+          hudStatus.textContent = `Landed: ${drone.landedPad.label}`;
+        } else if (speed > 12) {
+          hudStatus.textContent = 'In Flight';
+        } else {
+          hudStatus.textContent = 'Hovering';
+        }
+      }
+
+      function drawMap() {
+        const dark = isDarkMode();
+
+        // Warm Archival Parchment (Light) / Warm Charcoal (Dark) Topographic Palette
+        const bg = dark ? '#181715' : '#EFECE4';
+        const gridColor = dark ? 'rgba(179,173,163,0.07)' : 'rgba(87,83,76,0.09)';
+        const contourColor = dark ? 'rgba(179,173,163,0.14)' : 'rgba(133,127,117,0.28)';
+        const riverFill = dark ? '#1C3330' : '#C9DAD6';
+        const riverStroke = dark ? '#264540' : '#B3C9C4';
+        const roadColor = dark ? '#2B2824' : '#DDD7C9';
+        const buildingFill = dark ? '#22201D' : '#E5E0D4';
+        const buildingStroke = dark ? '#332F2A' : '#CFC8B8';
+        const treeFill = dark ? 'rgba(91,181,162,0.16)' : 'rgba(29,99,85,0.18)';
+        const accent = dark ? '#5BB5A2' : '#1D6355';
+        const edgeColor = dark ? 'rgba(91,181,162,0.22)' : 'rgba(29,99,85,0.20)';
+        const trailColor = dark ? 'rgba(91,181,162,0.55)' : 'rgba(29,99,85,0.55)';
+        const padFill = dark ? '#191816' : '#FCFBF8';
+        const padLabelColor = dark ? '#EFECE6' : '#181715';
+        const ochre = dark ? '#D99043' : '#B45309';
+
+        // Background
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, width, height);
+
+        // Coordinate Grid
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        const step = 40;
+        for (let x = 0; x < width; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+        }
+        for (let y = 0; y < height; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+        }
+
+        // Topographic Elevation Contour Rings
+        ctx.strokeStyle = contourColor;
+        ctx.lineWidth = 1.1;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.ellipse(width * 0.22, height * 0.3, 60 + i * 32, 35 + i * 22, 0.2, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(width * 0.78, height * 0.72, 55 + i * 30, 32 + i * 20, -0.3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Winding River
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(-20, height * 0.42);
+        ctx.bezierCurveTo(width * 0.25, height * 0.56, width * 0.42, height * 0.28, width * 0.64, height * 0.46);
+        ctx.bezierCurveTo(width * 0.80, height * 0.58, width * 0.90, height * 0.36, width + 20, height * 0.44);
+        ctx.strokeStyle = riverStroke;
+        ctx.lineWidth = 34;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.strokeStyle = riverFill;
+        ctx.lineWidth = 26;
+        ctx.stroke();
+        ctx.restore();
+
+        // Warm Stone Campus Roads
+        ctx.strokeStyle = roadColor;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, height * 0.52); ctx.lineTo(width, height * 0.52);
+        ctx.moveTo(width * 0.50, 0); ctx.lineTo(width * 0.50, height);
+        ctx.stroke();
+
+        // Architectural Campus Building Footprints
+        ctx.fillStyle = buildingFill;
+        ctx.strokeStyle = buildingStroke;
+        ctx.lineWidth = 1;
+        for (const b of BUILDINGS) {
+          ctx.beginPath();
+          ctx.roundRect(b.nx * width, b.ny * height, b.nw * width, b.nh * height, 3);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Soft Olive-Pine Trees
+        ctx.fillStyle = treeFill;
+        for (const t of TREES) {
+          ctx.beginPath();
+          ctx.arc(t.nx * width, t.ny * height, t.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Subtle Dashed Survey Graph Edges between Landing Pads
+        ctx.save();
+        ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = edgeColor;
+        ctx.lineWidth = 1.25;
+        for (const [a, b] of GRAPH_EDGES) {
+          const pa = getPadPos(PADS[a]);
+          const pb = getPadPos(PADS[b]);
+          ctx.beginPath();
+          ctx.moveTo(pa.x, pa.y);
+          ctx.lineTo(pb.x, pb.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Flight Path Trail
+        if (drone.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(drone.trail[0].x, drone.trail[0].y);
+          for (let i = 1; i < drone.trail.length; i++) {
+            ctx.lineTo(drone.trail[i].x, drone.trail[i].y);
+          }
+          ctx.strokeStyle = trailColor;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Target Marker (when flying to clicked coordinate)
+        if (drone.targetX !== null) {
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(drone.targetX, drone.targetY, 10, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Landing Pads (Cohesive Verdigris-Teal Cartographic Markers)
+        for (const pad of PADS) {
+          const p = getPadPos(pad);
+          const isActive = drone.activePad && drone.activePad.id === pad.id;
+          const r = isActive ? 23 : 19;
+
+          // Double concentric ring for HOME pad
+          if (pad.id === 'home') {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, r + 5, 0, Math.PI * 2);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = dark ? 'rgba(91,181,162,0.45)' : 'rgba(29,99,85,0.4)';
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fillStyle = padFill;
+          ctx.fill();
+          ctx.lineWidth = isActive ? 2.4 : 1.7;
+          ctx.strokeStyle = accent;
+          ctx.stroke();
+
+          // Pad Code (H, 01..06)
+          ctx.fillStyle = accent;
+          ctx.font = '600 11px "IBM Plex Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(pad.code, p.x, p.y);
+
+          // Pad Label below
+          ctx.font = '500 10px "IBM Plex Mono", monospace';
+          ctx.fillStyle = padLabelColor;
+          ctx.fillText(pad.label, p.x, p.y + 30);
+        }
+
+        // Mission Waypoints (Warm Ochre -> Verdigris-Teal when visited)
+        if (mission.active) {
+          const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.008);
+          for (const wp of mission.waypoints) {
+            ctx.beginPath();
+            ctx.arc(wp.x, wp.y, wp.visited ? 10 : 13 + pulse * 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = wp.visited
+              ? (dark ? 'rgba(91,181,162,0.22)' : 'rgba(29,99,85,0.20)')
+              : (dark ? 'rgba(217,144,67,0.22)' : 'rgba(180,83,9,0.20)');
+            ctx.fill();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = wp.visited ? accent : ochre;
+            ctx.stroke();
+
+            ctx.fillStyle = wp.visited ? accent : ochre;
+            ctx.font = '600 10px "IBM Plex Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(wp.visited ? '✓' : `W${wp.id}`, wp.x, wp.y);
+          }
+        }
+
+        drawDrone(dark, accent, ochre);
+      }
+
+      function drawDrone(dark, accent, ochre) {
+        const altRatio = drone.alt / 122;
+        const scale = 1 + altRatio * 0.28;
+        const shadowOffset = 4 + altRatio * 22;
+
+        // Soft Altitude-Scaled Drop Shadow
+        ctx.save();
+        ctx.translate(drone.x + shadowOffset, drone.y + shadowOffset);
+        ctx.rotate(drone.heading);
+        ctx.fillStyle = dark ? 'rgba(0,0,0,0.45)' : 'rgba(24,23,21,0.16)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 14 * (1 - altRatio * 0.15), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Drone Body
+        ctx.save();
+        ctx.translate(drone.x, drone.y);
+        ctx.rotate(drone.heading);
+        ctx.scale(scale, scale);
+
+        // X-Frame Arms
+        ctx.strokeStyle = dark ? '#EFECE6' : '#181715';
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(-13, -13); ctx.lineTo(13, 13);
+        ctx.moveTo(13, -13); ctx.lineTo(-13, 13);
+        ctx.stroke();
+
+        // 4 Spinning Verdigris-Teal Rotors
+        const rotors = [[-13, -13], [13, -13], [-13, 13], [13, 13]];
+        for (const [rx, ry] of rotors) {
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.rotate(drone.rotorAngle);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 1.7;
+          ctx.beginPath();
+          ctx.moveTo(-6, 0); ctx.lineTo(6, 0);
+          ctx.moveTo(0, -6); ctx.lineTo(0, 6);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+          ctx.strokeStyle = dark ? 'rgba(91,181,162,0.35)' : 'rgba(29,99,85,0.35)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Center Fuselage
+        ctx.fillStyle = dark ? '#EFECE6' : '#181715';
+        ctx.beginPath();
+        ctx.roundRect(-5.5, -7.5, 11, 15, 3);
+        ctx.fill();
+
+        // Ochre Heading Arrow (Front Indicator)
+        ctx.fillStyle = ochre;
+        ctx.beginPath();
+        ctx.moveTo(0, -13);
+        ctx.lineTo(-4, -7);
+        ctx.lineTo(4, -7);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function animate(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        update(dt);
+        drawMap();
+        requestAnimationFrame(animate);
+      }
+
+      window.onload = function () {
+        resizeCanvas();
+        drone.x = PADS[0].nx * width;
+        drone.y = PADS[0].ny * height;
+        lastTime = performance.now();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
